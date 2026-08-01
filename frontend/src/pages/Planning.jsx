@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import axios from 'axios'
+import api from '../services/api'
 import ReactMarkdown from 'react-markdown'
 
 export default function Planning() {
@@ -13,7 +13,7 @@ export default function Planning() {
     setError(null)
     setPlan('')
     try {
-      const response = await axios.post('http://localhost:8000/api/planning/generate', { description })
+      const response = await api.post('/planning/generate', { description })
       setPlan(response.data.plan)
     } catch (err) {
       setError('Failed to generate plan. Please try again.')
