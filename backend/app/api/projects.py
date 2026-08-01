@@ -43,8 +43,12 @@ async def get_projects(current_user: User = Depends(get_current_user), db: Async
 
 @router.get("/{project_id}", response_model=ProjectResponse)
 async def get_project(project_id: int, current_user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    from fastapi import HTTPException
     result = await db.execute(select(Project).where(Project.id == project_id))
-    return result.scalar_one_or_none()
+    project = result.scalar_one_or_none()
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+    return project
 
 
 @router.post("/", response_model=ProjectResponse)
@@ -58,8 +62,11 @@ async def create_project(project: ProjectCreate, current_user: User = Depends(ge
 
 @router.get("/{project_id}/health")
 async def get_project_health(project_id: int, current_user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    from fastapi import HTTPException
     result = await db.execute(select(Project).where(Project.id == project_id))
     project = result.scalar_one_or_none()
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
     return {
         "project_id": project_id,
         "health_score": project.health_score,
