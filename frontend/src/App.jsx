@@ -22,7 +22,13 @@ const AIAssistant = lazy(() => import('./pages/AIAssistant'))
 function PageLoader() {
   return (
     <div className="flex items-center justify-center h-64">
-      <div className="animate-spin w-6 h-6 border-2 border-blue-400 border-t-transparent rounded-full" />
+      <div className="flex flex-col items-center gap-3">
+        <div className="relative">
+          <div className="w-10 h-10 border-2 border-blue-500/20 rounded-full" />
+          <div className="absolute inset-0 w-10 h-10 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+        </div>
+        <span className="text-xs text-slate-500 font-medium">Loading...</span>
+      </div>
     </div>
   )
 }
@@ -45,11 +51,11 @@ export default function App() {
           <Route path="/auth/:provider/callback" element={<OAuthCallback />} />
           <Route path="/*" element={
             <ProtectedRoute>
-              <div className="flex h-screen bg-slate-900">
+              <div className="flex h-screen bg-dark-900 overflow-hidden">
                 <Sidebar />
                 <div className="flex-1 flex flex-col overflow-hidden">
                   <Navbar />
-                  <main className="flex-1 overflow-y-auto p-6">
+                  <main className="flex-1 overflow-y-auto p-6 bg-mesh">
                     <Suspense fallback={<PageLoader />}>
                       <Routes>
                         <Route path="/" element={<Dashboard />} />
