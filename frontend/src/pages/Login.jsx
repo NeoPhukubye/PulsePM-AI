@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Mail, Lock, LogIn, Github } from 'lucide-react'
+import { Mail, Lock, LogIn, Github, Zap, Shield, BarChart3, Bot } from 'lucide-react'
 
 function GitLabIcon({ size = 18, className = '' }) {
   return (
@@ -9,6 +9,12 @@ function GitLabIcon({ size = 18, className = '' }) {
     </svg>
   )
 }
+
+const features = [
+  { icon: Bot, label: 'AI-Powered Insights', desc: 'Predictive analytics for your projects' },
+  { icon: Shield, label: 'Risk Detection', desc: 'Early warning system for blockers' },
+  { icon: BarChart3, label: 'Smart Reports', desc: 'Auto-generated executive summaries' },
+]
 
 export default function Login() {
   const [form, setForm] = useState({ email: '', password: '' })
@@ -53,7 +59,6 @@ export default function Login() {
         window.location.href = data.url
       }
     } catch {
-      // Demo mode: simulate OAuth login
       const demoUser = {
         id: 1, name: `Demo ${provider} User`, email: `demo@${provider}.com`,
         role: 'member', [`${provider}_token`]: 'demo_token',
@@ -65,83 +70,147 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-900 p-4">
-      <div className="max-w-md w-full">
-        <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-white">Welcome Back</h1>
-          <p className="text-slate-400 mt-2">Sign in to ProjectPulse AI</p>
-        </div>
+    <div className="min-h-screen flex bg-dark-900 relative overflow-hidden">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse-slow" />
+        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse-slow" style={{ animationDelay: '1.5s' }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-radial from-blue-500/5 to-transparent rounded-full" />
+      </div>
 
-        <div className="bg-slate-800 rounded-2xl p-8 border border-slate-700 space-y-5">
-          {/* OAuth Buttons */}
-          <div className="space-y-3">
-            <button
-              onClick={() => handleOAuth('github')}
-              className="w-full flex items-center justify-center gap-3 py-3 bg-[#24292e] text-white rounded-lg hover:bg-[#2f363d] transition font-medium"
-            >
-              <Github size={20} />
-              Continue with GitHub
-            </button>
-            <button
-              onClick={() => handleOAuth('gitlab')}
-              className="w-full flex items-center justify-center gap-3 py-3 bg-[#6b4fbb] text-white rounded-lg hover:bg-[#7c5fc7] transition font-medium"
-            >
-              <GitLabIcon size={20} />
-              Continue with GitLab
-            </button>
-          </div>
-
-          {/* Divider */}
-          <div className="flex items-center gap-3">
-            <div className="flex-1 h-px bg-slate-600" />
-            <span className="text-xs text-slate-400">or sign in with email</span>
-            <div className="flex-1 h-px bg-slate-600" />
-          </div>
-
-          {/* Email Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <div className="relative">
-                <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="email" required placeholder="Email address"
-                  value={form.email} onChange={e => setForm({ ...form, email: e.target.value })}
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              </div>
+      {/* Left panel - branding */}
+      <div className="hidden lg:flex lg:w-1/2 flex-col justify-center items-center p-12 relative">
+        <div className="max-w-md">
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
+              <Zap size={24} className="text-white" />
             </div>
             <div>
-              <div className="relative">
-                <Lock size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="password" required placeholder="Password"
-                  value={form.password} onChange={e => setForm({ ...form, password: e.target.value })}
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              </div>
+              <h1 className="text-2xl font-bold text-white">PulsePM</h1>
+              <p className="text-xs text-slate-500 font-medium uppercase tracking-wider">AI-Powered Project Intelligence</p>
             </div>
+          </div>
 
-            {error && (
-              <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-3 text-sm text-red-400">
-                {error}
-              </div>
-            )}
-
-            <button
-              type="submit" disabled={loading}
-              className="w-full py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 disabled:opacity-50 transition flex items-center justify-center gap-2"
-            >
-              <LogIn size={18} />
-              {loading ? 'Signing in...' : 'Sign In'}
-            </button>
-          </form>
-
-          <p className="text-center text-slate-400 text-sm">
-            Don't have an account?{' '}
-            <button onClick={() => navigate('/register')} className="text-blue-400 hover:text-blue-300">
-              Register
-            </button>
+          <h2 className="text-4xl font-bold text-white leading-tight mb-4">
+            Ship faster with <span className="text-gradient">AI-driven</span> project insights
+          </h2>
+          <p className="text-slate-400 text-lg mb-10">
+            Monitor health, predict risks, and optimize delivery across your entire portfolio.
           </p>
+
+          <div className="space-y-4">
+            {features.map(({ icon: Icon, label, desc }, i) => (
+              <div key={i} className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.03] border border-white/5 animate-slide-up" style={{ animationDelay: `${i * 0.15}s` }}>
+                <div className="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0">
+                  <Icon size={18} className="text-blue-400" />
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-white">{label}</p>
+                  <p className="text-xs text-slate-500">{desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Right panel - form */}
+      <div className="flex-1 flex items-center justify-center p-6 relative">
+        <div className="max-w-md w-full">
+          <div className="text-center mb-8 lg:hidden">
+            <div className="flex items-center justify-center gap-2 mb-4">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                <Zap size={20} className="text-white" />
+              </div>
+              <span className="text-xl font-bold text-white">PulsePM</span>
+            </div>
+          </div>
+
+          <div className="text-center mb-8">
+            <h2 className="text-2xl font-bold text-white">Welcome back</h2>
+            <p className="text-slate-500 mt-2 text-sm">Sign in to your workspace</p>
+          </div>
+
+          <div className="glass-card rounded-2xl p-8 space-y-5 shadow-2xl">
+            {/* OAuth Buttons */}
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                onClick={() => handleOAuth('github')}
+                className="flex items-center justify-center gap-2 py-3 bg-white/5 border border-white/10 text-white rounded-xl hover:bg-white/10 hover:border-white/20 transition-all text-sm font-medium"
+              >
+                <Github size={18} />
+                GitHub
+              </button>
+              <button
+                onClick={() => handleOAuth('gitlab')}
+                className="flex items-center justify-center gap-2 py-3 bg-white/5 border border-white/10 text-white rounded-xl hover:bg-white/10 hover:border-white/20 transition-all text-sm font-medium"
+              >
+                <GitLabIcon size={18} />
+                GitLab
+              </button>
+            </div>
+
+            {/* Divider */}
+            <div className="flex items-center gap-3">
+              <div className="flex-1 h-px bg-white/10" />
+              <span className="text-xs text-slate-500">or continue with email</span>
+              <div className="flex-1 h-px bg-white/10" />
+            </div>
+
+            {/* Email Form */}
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <div className="relative group">
+                  <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-400 transition-colors" />
+                  <input
+                    type="email" required placeholder="Email address"
+                    value={form.email} onChange={e => setForm({ ...form, email: e.target.value })}
+                    className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/40 transition-all text-sm"
+                  />
+                </div>
+              </div>
+              <div>
+                <div className="relative group">
+                  <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-400 transition-colors" />
+                  <input
+                    type="password" required placeholder="Password"
+                    value={form.password} onChange={e => setForm({ ...form, password: e.target.value })}
+                    className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/40 transition-all text-sm"
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between text-sm">
+                <label className="flex items-center gap-2 text-slate-400">
+                  <input type="checkbox" className="w-3.5 h-3.5 rounded border-white/20 bg-white/5 text-blue-500 focus:ring-blue-500/40" />
+                  Remember me
+                </label>
+                <button type="button" className="text-blue-400 hover:text-blue-300 text-xs">Forgot password?</button>
+              </div>
+
+              {error && (
+                <div className="bg-red-500/10 border border-red-500/20 rounded-xl p-3 text-sm text-red-400 flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-red-400 flex-shrink-0" />
+                  {error}
+                </div>
+              )}
+
+              <button
+                type="submit" disabled={loading}
+                className="w-full py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-medium rounded-xl hover:shadow-lg hover:shadow-blue-500/25 disabled:opacity-50 transition-all flex items-center justify-center gap-2 text-sm"
+              >
+                <LogIn size={16} />
+                {loading ? 'Signing in...' : 'Sign In'}
+              </button>
+            </form>
+
+            <p className="text-center text-slate-500 text-sm">
+              Don't have an account?{' '}
+              <button onClick={() => navigate('/register')} className="text-blue-400 hover:text-blue-300 font-medium">
+                Get started free
+              </button>
+            </p>
+          </div>
         </div>
       </div>
     </div>
