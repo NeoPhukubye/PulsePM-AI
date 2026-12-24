@@ -25,7 +25,7 @@ export default function ProjectCard({ project }) {
         <div>
           <h3 className="text-base font-semibold text-white group-hover:text-gradient-blue transition-colors">{project.name}</h3>
           {project.description && (
-            <p className="text-xs text-slate-500 mt-0.5 line-clamp-1">{project.description}</p>
+            <p className="text-xs text-slate-400 mt-0.5 line-clamp-1">{project.description}</p>
           )}
         </div>
         <div className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-white/5">
@@ -37,7 +37,7 @@ export default function ProjectCard({ project }) {
       {/* Completion bar */}
       <div className="mb-4">
         <div className="flex justify-between text-xs mb-2">
-          <span className="text-slate-500 font-medium">Progress</span>
+          <span className="text-slate-400 font-medium">Progress</span>
           <span className="font-semibold text-white">{project.completion}%</span>
         </div>
         <div className="w-full bg-white/5 rounded-full h-2 overflow-hidden">
