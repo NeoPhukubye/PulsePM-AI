@@ -27,7 +27,7 @@ function PageLoader() {
           <div className="w-10 h-10 border-2 border-blue-500/20 rounded-full" />
           <div className="absolute inset-0 w-10 h-10 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
         </div>
-        <span className="text-xs text-slate-500 font-medium">Loading...</span>
+        <span className="text-xs text-slate-400 font-medium">Loading...</span>
       </div>
     </div>
   )
