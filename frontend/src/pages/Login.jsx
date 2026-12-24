@@ -87,7 +87,7 @@ export default function Login() {
             </div>
             <div>
               <h1 className="text-2xl font-bold text-white">PulsePM</h1>
-              <p className="text-xs text-slate-500 font-medium uppercase tracking-wider">AI-Powered Project Intelligence</p>
+              <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">AI-Powered Project Intelligence</p>
             </div>
           </div>
 
@@ -106,7 +106,7 @@ export default function Login() {
                 </div>
                 <div>
                   <p className="text-sm font-medium text-white">{label}</p>
-                  <p className="text-xs text-slate-500">{desc}</p>
+                  <p className="text-xs text-slate-400">{desc}</p>
                 </div>
               </div>
             ))}
@@ -128,7 +128,7 @@ export default function Login() {
 
           <div className="text-center mb-8">
             <h2 className="text-2xl font-bold text-white">Welcome back</h2>
-            <p className="text-slate-500 mt-2 text-sm">Sign in to your workspace</p>
+            <p className="text-slate-400 mt-2 text-sm">Sign in to your workspace</p>
           </div>
 
           <div className="glass-card rounded-2xl p-8 space-y-5 shadow-2xl">
@@ -153,7 +153,7 @@ export default function Login() {
             {/* Divider */}
             <div className="flex items-center gap-3">
               <div className="flex-1 h-px bg-white/10" />
-              <span className="text-xs text-slate-500">or continue with email</span>
+              <span className="text-xs text-slate-400">or continue with email</span>
               <div className="flex-1 h-px bg-white/10" />
             </div>
 
@@ -161,7 +161,7 @@ export default function Login() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <div className="relative group">
-                  <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-400 transition-colors" />
+                  <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-400 transition-colors" />
                   <input
                     type="email" required placeholder="Email address"
                     value={form.email} onChange={e => setForm({ ...form, email: e.target.value })}
@@ -171,7 +171,7 @@ export default function Login() {
               </div>
               <div>
                 <div className="relative group">
-                  <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-400 transition-colors" />
+                  <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-400 transition-colors" />
                   <input
                     type="password" required placeholder="Password"
                     value={form.password} onChange={e => setForm({ ...form, password: e.target.value })}
@@ -204,7 +204,7 @@ export default function Login() {
               </button>
             </form>
 
-            <p className="text-center text-slate-500 text-sm">
+            <p className="text-center text-slate-400 text-sm">
               Don't have an account?{' '}
               <button onClick={() => navigate('/register')} className="text-blue-400 hover:text-blue-300 font-medium">
                 Get started free
