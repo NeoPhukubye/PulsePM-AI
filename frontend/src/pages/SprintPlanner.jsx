@@ -119,10 +119,10 @@ export default function SprintPlanner() {
             <div className="divide-y divide-slate-700">
               {sprintPlan.tasks.map((task, i) => (
                 <div key={i} className="p-4 flex items-center gap-4 hover:bg-slate-750">
-                  <CheckCircle2 size={18} className="text-slate-600 shrink-0" />
+                  <CheckCircle2 size={18} className="text-slate-400 shrink-0" />
                   <div className="flex-1 min-w-0">
                     <p className="text-sm text-white font-medium">{task.title}</p>
-                    <p className="text-xs text-slate-500 mt-0.5">{task.assignee}</p>
+                    <p className="text-xs text-slate-400 mt-0.5">{task.assignee}</p>
                   </div>
                   <span className={`text-xs px-2 py-1 rounded border ${priorityColors[task.priority]}`}>
                     {task.priority}
