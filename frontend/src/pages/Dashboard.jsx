@@ -84,7 +84,7 @@ function AnimatedStat({ label, value, icon: Icon, color, trend, delay = 0 }) {
           )}
         </div>
         <p className="text-2xl font-bold text-white tracking-tight">{typeof displayValue === 'number' ? displayValue : value}{typeof value === 'string' && value.includes('%') ? '%' : ''}</p>
-        <p className="text-slate-500 text-xs mt-1 font-medium">{label}</p>
+        <p className="text-slate-400 text-xs mt-1 font-medium">{label}</p>
       </div>
     </div>
   )
@@ -146,7 +146,7 @@ export default function Dashboard() {
         <div className="flex items-center justify-between animate-slide-up">
           <div>
             <h2 className="text-2xl font-bold text-white tracking-tight">Dashboard</h2>
-            <p className="text-slate-500 text-sm mt-0.5">AI-powered portfolio intelligence</p>
+            <p className="text-slate-400 text-sm mt-0.5">AI-powered portfolio intelligence</p>
           </div>
           <div className="flex items-center gap-2 px-4 py-2 bg-green-500/10 border border-green-500/20 rounded-xl">
             <Sparkles size={14} className="text-green-400" />
@@ -170,7 +170,7 @@ export default function Dashboard() {
         <div className="glass-card rounded-2xl p-6 animate-slide-up" style={{ animationDelay: '200ms' }}>
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-lg font-semibold text-white">Portfolio Health</h3>
-            <span className="text-xs text-slate-500 px-3 py-1 bg-white/5 rounded-lg">Live Monitoring</span>
+            <span className="text-xs text-slate-400 px-3 py-1 bg-white/5 rounded-lg">Live Monitoring</span>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
             {(projects.length > 0 ? projects : [
