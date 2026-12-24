@@ -33,7 +33,7 @@ export default function Sidebar() {
         {!collapsed && (
           <div className="animate-fade-in">
             <h1 className="text-lg font-bold text-white tracking-tight">PulsePM</h1>
-            <p className="text-[10px] text-slate-500 -mt-0.5 font-medium uppercase tracking-wider">AI-Powered</p>
+            <p className="text-[10px] text-slate-400 -mt-0.5 font-medium uppercase tracking-wider">AI-Powered</p>
           </div>
         )}
       </div>

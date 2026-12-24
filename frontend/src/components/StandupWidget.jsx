@@ -33,7 +33,7 @@ export default function StandupWidget() {
           </div>
           <h3 className="text-sm font-semibold text-white">Today's Standup</h3>
         </div>
-        <div className="flex items-center gap-1 text-slate-600">
+        <div className="flex items-center gap-1 text-slate-400">
           <Clock size={11} />
           <span className="text-[10px]">Auto-generated</span>
         </div>
@@ -78,8 +78,8 @@ export default function StandupWidget() {
         </div>
       ) : (
         <div className="text-center py-4">
-          <p className="text-slate-500 text-sm">No standup generated yet today</p>
-          <p className="text-slate-600 text-xs mt-1">It will appear once your team is active</p>
+          <p className="text-slate-400 text-sm">No standup generated yet today</p>
+          <p className="text-slate-400 text-xs mt-1">It will appear once your team is active</p>
         </div>
       )}
     </div>

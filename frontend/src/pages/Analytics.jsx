@@ -92,7 +92,7 @@ export default function Analytics() {
             <span>Resource</span>
             <span>Scope</span>
           </div>
-          <div className="flex justify-between mt-1 text-[10px] text-slate-500">
+          <div className="flex justify-between mt-1 text-[10px] text-slate-400">
             {['Alpha', 'Beta', 'Gamma', 'Delta', 'Zeta'].map(p => (
               <span key={p}>{p}</span>
             ))}

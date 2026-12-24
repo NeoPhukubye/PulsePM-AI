@@ -23,7 +23,7 @@ export default function Navbar() {
     <header className="h-16 bg-dark-800/60 backdrop-blur-xl border-b border-white/5 flex items-center justify-between px-6 sticky top-0 z-20">
       <div className="flex items-center gap-3">
         <div className={`relative transition-all duration-300 ${searchFocused ? 'w-96' : 'w-80'}`}>
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
           <input
             type="text"
             placeholder="Search projects, tasks, people..."
@@ -31,7 +31,7 @@ export default function Navbar() {
             onBlur={() => setSearchFocused(false)}
             className="w-full pl-9 pr-12 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/40 focus:bg-white/[0.07] transition-all"
           />
-          <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-0.5 text-slate-600">
+          <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-0.5 text-slate-400">
             <kbd className="px-1.5 py-0.5 text-[10px] bg-white/5 border border-white/10 rounded font-mono">
               <Command size={10} className="inline" /> K
             </kbd>
@@ -63,11 +63,11 @@ export default function Navbar() {
               </div>
               <div className="hidden md:block">
                 <p className="text-sm font-medium text-white leading-tight">{user.name}</p>
-                <p className="text-[11px] text-slate-500">{user.role || 'Project Manager'}</p>
+                <p className="text-[11px] text-slate-400">{user.role || 'Project Manager'}</p>
               </div>
               <button
                 onClick={logout}
-                className="text-xs text-slate-500 hover:text-red-400 px-2 py-1 rounded-lg hover:bg-red-500/10 transition-colors"
+                className="text-xs text-slate-400 hover:text-red-400 px-2 py-1 rounded-lg hover:bg-red-500/10 transition-colors"
               >
                 Logout
               </button>

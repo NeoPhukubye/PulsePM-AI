@@ -106,7 +106,7 @@ export default function AIAssistant() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-medium text-white truncate">{agent.name}</p>
-                    <p className="text-[10px] text-slate-500">{agent.desc}</p>
+                    <p className="text-[10px] text-slate-400">{agent.desc}</p>
                   </div>
                   <span className="w-2 h-2 bg-green-400 rounded-full" />
                 </div>
@@ -183,7 +183,7 @@ export default function AIAssistant() {
                   </div>
                   {msg.orchestration && msg.orchestration.length > 0 && msg.role === 'assistant' && (
                     <div className="mt-2 pl-2 border-l-2 border-slate-600">
-                      <p className="text-xs text-slate-500 mb-1">Agent Activity:</p>
+                      <p className="text-xs text-slate-400 mb-1">Agent Activity:</p>
                       {msg.orchestration.map((step, j) => (
                         <div key={j} className="flex items-center gap-2 text-xs py-0.5">
                           <span className={`w-1.5 h-1.5 rounded-full ${step.status === 'done' ? 'bg-green-400' : 'bg-yellow-400 animate-pulse'}`} />
@@ -191,7 +191,7 @@ export default function AIAssistant() {
                           <span className="text-slate-300">{step.action}</span>
                         </div>
                       ))}
-                      {msg.time && <p className="text-xs text-slate-500 mt-1">{msg.time}ms</p>}
+                      {msg.time && <p className="text-xs text-slate-400 mt-1">{msg.time}ms</p>}
                     </div>
                   )}
                 </div>
@@ -211,7 +211,7 @@ export default function AIAssistant() {
           {/* Quick Actions */}
           {messages.length <= 1 && (
             <div className="px-4 pb-3">
-              <p className="text-xs text-slate-500 mb-2">Quick actions:</p>
+              <p className="text-xs text-slate-400 mb-2">Quick actions:</p>
               <div className="flex flex-wrap gap-2">
                 {quickActions.map((action, i) => (
                   <button

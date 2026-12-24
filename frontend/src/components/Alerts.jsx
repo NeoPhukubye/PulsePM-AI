@@ -66,7 +66,7 @@ export default function Alerts({ alerts: propAlerts }) {
               <div className="flex-1 min-w-0">
                 <p className="text-[13px] text-slate-200 leading-snug">{alert.message}</p>
                 <div className="flex items-center gap-2 mt-1.5">
-                  <span className="text-[11px] text-slate-500">{alert.project}</span>
+                  <span className="text-[11px] text-slate-400">{alert.project}</span>
                   <span className={`text-[9px] px-1.5 py-0.5 rounded-md uppercase font-bold border ${style.badge}`}>
                     {alert.type}
                   </span>

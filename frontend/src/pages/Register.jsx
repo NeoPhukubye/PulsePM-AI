@@ -72,7 +72,7 @@ export default function Register() {
           </div>
           <h2 className="text-2xl font-bold text-white mb-2">You're all set!</h2>
           <p className="text-slate-400 text-sm">Your workspace is ready. AI agents are now monitoring your portfolio.</p>
-          <div className="mt-6 flex items-center justify-center gap-2 text-sm text-slate-500">
+          <div className="mt-6 flex items-center justify-center gap-2 text-sm text-slate-400">
             <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
             Redirecting to dashboard...
           </div>
@@ -110,7 +110,7 @@ export default function Register() {
               </div>
             </div>
             <h1 className="text-3xl font-bold text-white">Join PulsePM</h1>
-            <p className="text-slate-500 mt-2">AI-powered project intelligence for modern teams</p>
+            <p className="text-slate-400 mt-2">AI-powered project intelligence for modern teams</p>
           </div>
 
           {/* OAuth Quick Signup */}
@@ -133,7 +133,7 @@ export default function Register() {
 
           <div className="flex items-center gap-3">
             <div className="flex-1 h-px bg-white/10" />
-            <span className="text-xs text-slate-500">or register with email</span>
+            <span className="text-xs text-slate-400">or register with email</span>
             <div className="flex-1 h-px bg-white/10" />
           </div>
 
@@ -147,9 +147,9 @@ export default function Register() {
               </div>
               <div className="flex-1">
                 <h3 className="text-base font-semibold text-white">Register Company</h3>
-                <p className="text-xs text-slate-500 mt-0.5">Set up your organization and invite your team</p>
+                <p className="text-xs text-slate-400 mt-0.5">Set up your organization and invite your team</p>
               </div>
-              <ArrowRight size={16} className="text-slate-600 group-hover:text-blue-400 group-hover:translate-x-1 transition-all" />
+              <ArrowRight size={16} className="text-slate-400 group-hover:text-blue-400 group-hover:translate-x-1 transition-all" />
             </div>
           </button>
 
@@ -163,13 +163,13 @@ export default function Register() {
               </div>
               <div className="flex-1">
                 <h3 className="text-base font-semibold text-white">Individual Signup</h3>
-                <p className="text-xs text-slate-500 mt-0.5">Join as a project manager or team member</p>
+                <p className="text-xs text-slate-400 mt-0.5">Join as a project manager or team member</p>
               </div>
-              <ArrowRight size={16} className="text-slate-600 group-hover:text-purple-400 group-hover:translate-x-1 transition-all" />
+              <ArrowRight size={16} className="text-slate-400 group-hover:text-purple-400 group-hover:translate-x-1 transition-all" />
             </div>
           </button>
 
-          <p className="text-center text-slate-500 text-sm">
+          <p className="text-center text-slate-400 text-sm">
             Already have an account?{' '}
             <button onClick={() => navigate('/login')} className="text-blue-400 hover:text-blue-300 font-medium">
               Sign in
@@ -191,7 +191,7 @@ export default function Register() {
           <h1 className="text-2xl font-bold text-white">
             {mode === 'company' ? 'Register Your Company' : 'Create Account'}
           </h1>
-          <p className="text-slate-500 mt-2 text-sm">AI-powered monitoring starts immediately</p>
+          <p className="text-slate-400 mt-2 text-sm">AI-powered monitoring starts immediately</p>
         </div>
 
         <form onSubmit={handleSubmit} className="glass-card rounded-2xl p-8 space-y-5 shadow-2xl">
@@ -199,7 +199,7 @@ export default function Register() {
             <div>
               <label className="block text-xs text-slate-400 mb-1.5 font-medium">Company Name</label>
               <div className="relative group">
-                <Building2 size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-400 transition-colors" />
+                <Building2 size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-400 transition-colors" />
                 <input
                   type="text" required placeholder="Acme Corp"
                   value={form.company_name} onChange={e => setForm({ ...form, company_name: e.target.value })}
@@ -212,7 +212,7 @@ export default function Register() {
           <div>
             <label className="block text-xs text-slate-400 mb-1.5 font-medium">Full Name</label>
             <div className="relative group">
-              <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-400 transition-colors" />
+              <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-400 transition-colors" />
               <input
                 type="text" required placeholder="John Smith"
                 value={form.name} onChange={e => setForm({ ...form, name: e.target.value })}
@@ -224,7 +224,7 @@ export default function Register() {
           <div>
             <label className="block text-xs text-slate-400 mb-1.5 font-medium">Email Address</label>
             <div className="relative group">
-              <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-400 transition-colors" />
+              <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-400 transition-colors" />
               <input
                 type="email" required placeholder="john@company.com"
                 value={form.email} onChange={e => setForm({ ...form, email: e.target.value })}
@@ -236,7 +236,7 @@ export default function Register() {
           <div>
             <label className="block text-xs text-slate-400 mb-1.5 font-medium">Password</label>
             <div className="relative group">
-              <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-400 transition-colors" />
+              <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-400 transition-colors" />
               <input
                 type="password" required placeholder="Min 6 characters"
                 value={form.password} onChange={e => setForm({ ...form, password: e.target.value })}
@@ -248,7 +248,7 @@ export default function Register() {
           <div>
             <label className="block text-xs text-slate-400 mb-1.5 font-medium">Confirm Password</label>
             <div className="relative group">
-              <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-400 transition-colors" />
+              <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-400 transition-colors" />
               <input
                 type="password" required placeholder="Repeat password"
                 value={form.confirm} onChange={e => setForm({ ...form, confirm: e.target.value })}
@@ -288,7 +288,7 @@ export default function Register() {
             {loading ? 'Creating account...' : mode === 'company' ? 'Register Company' : 'Create Account'}
           </button>
 
-          <button type="button" onClick={() => setMode('choose')} className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-white transition-colors">
+          <button type="button" onClick={() => setMode('choose')} className="flex items-center gap-1.5 text-sm text-slate-400 hover:text-white transition-colors">
             <ArrowLeft size={14} />
             Back
           </button>

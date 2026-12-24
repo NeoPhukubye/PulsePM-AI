@@ -77,7 +77,7 @@ export default function AIChat() {
           </div>
           <div>
             <h3 className="text-sm font-semibold text-white">AI Command Center</h3>
-            <p className="text-[11px] text-slate-500">Multi-agent orchestration</p>
+            <p className="text-[11px] text-slate-400">Multi-agent orchestration</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
@@ -87,7 +87,7 @@ export default function AIChat() {
           </div>
           <button
             onClick={() => setExpanded(!expanded)}
-            className="p-1.5 text-slate-500 hover:text-white hover:bg-white/5 rounded-lg transition"
+            className="p-1.5 text-slate-400 hover:text-white hover:bg-white/5 rounded-lg transition"
           >
             {expanded ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
           </button>
@@ -132,16 +132,16 @@ export default function AIChat() {
               {/* Orchestration */}
               {msg.orchestration && msg.orchestration.length > 0 && msg.role === 'assistant' && (
                 <div className="mt-2 ml-2 pl-3 border-l border-white/10">
-                  <p className="text-[10px] text-slate-600 mb-1 uppercase font-medium tracking-wider">Agent Activity</p>
+                  <p className="text-[10px] text-slate-400 mb-1 uppercase font-medium tracking-wider">Agent Activity</p>
                   {msg.orchestration.map((step, j) => (
                     <div key={j} className="flex items-center gap-2 text-[11px] py-0.5">
                       <span className={`w-1.5 h-1.5 rounded-full ${step.status === 'done' ? 'bg-green-400' : 'bg-yellow-400 animate-pulse'}`} />
-                      <span className="text-slate-500">{step.agent}</span>
+                      <span className="text-slate-400">{step.agent}</span>
                       <span className="text-slate-400">{step.action}</span>
                     </div>
                   ))}
                   {msg.time && (
-                    <p className="text-[10px] text-slate-600 mt-1">{msg.time}ms</p>
+                    <p className="text-[10px] text-slate-400 mt-1">{msg.time}ms</p>
                   )}
                 </div>
               )}

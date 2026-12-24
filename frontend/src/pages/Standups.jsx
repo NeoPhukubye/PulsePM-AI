@@ -102,22 +102,22 @@ export default function Standups() {
                   <div className="flex items-start gap-2">
                     <CheckCircle2 size={12} className="text-green-400 mt-0.5 shrink-0" />
                     <div>
-                      <span className="text-slate-500">Done: </span>
+                      <span className="text-slate-400">Done: </span>
                       <span className="text-slate-300">{item.done}</span>
                     </div>
                   </div>
                   <div className="flex items-start gap-2">
                     <Clock size={12} className="text-blue-400 mt-0.5 shrink-0" />
                     <div>
-                      <span className="text-slate-500">Doing: </span>
+                      <span className="text-slate-400">Doing: </span>
                       <span className="text-slate-300">{item.doing}</span>
                     </div>
                   </div>
                   <div className="flex items-start gap-2">
-                    <AlertCircle size={12} className={`mt-0.5 shrink-0 ${item.blockers === 'None' ? 'text-slate-600' : 'text-red-400'}`} />
+                    <AlertCircle size={12} className={`mt-0.5 shrink-0 ${item.blockers === 'None' ? 'text-slate-400' : 'text-red-400'}`} />
                     <div>
-                      <span className="text-slate-500">Blockers: </span>
-                      <span className={item.blockers === 'None' ? 'text-slate-500' : 'text-red-300'}>{item.blockers}</span>
+                      <span className="text-slate-400">Blockers: </span>
+                      <span className={item.blockers === 'None' ? 'text-slate-400' : 'text-red-300'}>{item.blockers}</span>
                     </div>
                   </div>
                 </div>
