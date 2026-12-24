@@ -43,8 +43,8 @@ export default function RiskPanel() {
         </div>
       ) : (
         <div className="text-center py-6">
-          <p className="text-slate-500 text-sm">No active risks detected</p>
-          <p className="text-slate-600 text-xs mt-1">AI is monitoring your portfolio</p>
+          <p className="text-slate-400 text-sm">No active risks detected</p>
+          <p className="text-slate-400 text-xs mt-1">AI is monitoring your portfolio</p>
         </div>
       )}
     </div>
